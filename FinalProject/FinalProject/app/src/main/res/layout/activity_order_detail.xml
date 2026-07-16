@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Order Details"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/orderIdTxt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Order ID: " />
+
+    <TextView
+        android:id="@+id/orderNameTxt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Order Name: " />
+
+    <TextView
+        android:id="@+id/fullNameTxt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Full Name: " />
+
+    <TextView
+        android:id="@+id/phoneTxt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Phone: " />
+
+    <TextView
+        android:id="@+id/orderDateTxt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Order Date: " />
+
+    <TextView
+        android:id="@+id/statusTxt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status: " />
+
+    <TextView
+        android:id="@+id/totalFeeTxt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Total Fee: " />
+
+    <!-- Thêm TextView để hiển thị địa chỉ -->
+    <TextView
+        android:id="@+id/addressTxt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Address: "
+        android:textSize="16sp" />
+
+    <RatingBar
+        android:id="@+id/ratingBarAdmin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="70dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="70dp"
+        android:progressTint="#FFD700"
+        android:isIndicator="true"
+        android:numStars="5"
+        android:stepSize="1.0" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Items in Order:"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/foodItemsRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/btnBackorder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:text="Back" />
+</LinearLayout>
