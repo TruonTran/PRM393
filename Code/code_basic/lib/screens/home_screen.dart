@@ -13,13 +13,9 @@
 //======================================================
 
 import 'package:flutter/material.dart';
-// Import Model
 import '../model/song.dart';
-// Import Database
 import '../database/database_helper.dart';
-// Import Add Screen
 import 'add_song_screen.dart';
-// Import Detail Screen
 import 'detail_song_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -29,47 +25,13 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  //----------------------------------------------------
-  // Danh sách toàn bộ bài hát
-  //----------------------------------------------------
   List<Song> songList = [];
-  //----------------------------------------------------
-  // Danh sách sau khi Search + Filter
-  //----------------------------------------------------
   List<Song> filteredSongs = [];
-  //----------------------------------------------------
-  // Từ khóa tìm kiếm
-  //----------------------------------------------------
-
   String searchKeyword = "";
-
-  //----------------------------------------------------
-  // Genre đang chọn
-  //----------------------------------------------------
-
   String selectedGenre = "All";
-
-  //----------------------------------------------------
-  // Year đang chọn
-  //----------------------------------------------------
-
   String selectedYear = "All";
-
-  //----------------------------------------------------
-  // Danh sách Genre
-  //----------------------------------------------------
-
   final List<String> genreList = ["All", "Pop", "Rock", "EDM", "Ballad"];
-
-  //----------------------------------------------------
-  // Danh sách Filter Year
-  //----------------------------------------------------
-
   final List<String> yearList = ["All", "Current", "Last 5 Years"];
-
-  //----------------------------------------------------
-  // Khi mở màn hình
-  //----------------------------------------------------
 
   @override
   void initState() {
@@ -78,23 +40,11 @@ class _HomeScreenState extends State<HomeScreen> {
     loadSongs();
   }
 
-  //----------------------------------------------------
-  // Đọc toàn bộ dữ liệu SQLite
-  //----------------------------------------------------
-
   Future<void> loadSongs() async {
     songList = await DatabaseHelper.instance.getAllSongs();
-
-    // Sau khi load thì áp dụng Search + Filter
-
     applyFilter();
-
     setState(() {});
   }
-
-  //----------------------------------------------------
-  // Search + Filter
-  //----------------------------------------------------
 
   void applyFilter() {
     filteredSongs = songList.where((song) {
@@ -117,9 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
       //------------------------------------------
 
       bool matchYear = true;
-
       int currentYear = DateTime.now().year;
-
       int songYear = int.tryParse(song.year) ?? 0;
 
       if (selectedYear == "Current") {
@@ -155,7 +103,6 @@ class _HomeScreenState extends State<HomeScreen> {
           //------------------------------------------------
           // Banner
           //------------------------------------------------
-
           Container(
             height: 170,
             width: double.infinity,

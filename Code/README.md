@@ -3,13 +3,35 @@
 ```
 flutter pub add sqflite
 flutter pub add path
-hoặc 
+hoặc
 flutter pub add path_provider (lưu ý)
 flutter pub add shared_preferences (dành cho login)
 flutter pub add crypto
 
-Sau đó
+đường dẫn thêm ảnh
+tên dự án/
+│
+├── assets/
+│   └── images/
+│       └── banner.jpg
+│
+├── lib/
+├── pubspec.yaml
+
+thêm vào pubspac.yaml
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+
+chạy lại
+flutter clean
 flutter pub get
+flutter run
+để nó load
+
 
 ```
 
@@ -36,47 +58,23 @@ flutter run
 Bước 2
 + tạo các class chứa object trong code model
 Bước 3
-+ tạo database cho dự án 
++ tạo database cho dự án
 Bước 4
 + tạo screen cho dự án
 để cho code chạy vào giao dện màn hình screen
 
-nếu có đăng ký đăng nhập thì 
+nếu có đăng ký đăng nhập thì
 + database (login ,reigister)
 + screen register
 + tạo service
 -> sesstion_service.dart
 + screen login
 ```
-```
-đường dẫn thêm ảnh
-tên dự án/
-│
-├── assets/
-│   └── images/
-│       └── banner.jpg
-│
-├── lib/
-├── pubspec.yaml
 
-thêm vào pubspac.yaml
-
-flutter:
-  uses-material-design: true
-
-  assets:
-    - assets/images/
-
-chạy lại 
-flutter clean
-flutter pub get
-flutter run
-để nó load
-```
-|   đề       |    code     | 
-|:-----------|:-----------:|
-| TEXT       | String      | 
-| INTEGER    | int         | 
-| REAL       | double      | 
+| đề      |  code  |
+| :------ | :----: |
+| TEXT    | String |
+| INTEGER |  int   |
+| REAL    | double |
 
 text unique là không được phép có giá trị trùng lặp.
